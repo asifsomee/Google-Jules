@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+        <h1>Admin Dashboard</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2>Total Tickets</h2>
+                <p><%= stats.total %></p>
+            </div>
+            <div class="stat-card">
+                <h2>Open Tickets</h2>
+                <p><%= stats.open %></p>
+            </div>
+            <div class="stat-card">
+                <h2>In Progress</h2>
+                <p><%= stats.inProgress %></p>
+            </div>
+            <div class="stat-card">
+                <h2>Resolved</h2>
+                <p><%= stats.resolved %></p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Tickets Created (Last 30 Days)</h2>
+            <canvas id="ticketsChart"></canvas>
+        </div>
+    </main>
+
+    <script>
+        const ctx = document.getElementById('ticketsChart').getContext('2d');
+        const ticketsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: <%- chart.labels %>,
+                datasets: [{
+                    label: 'Tickets Created',
+                    data: <%- chart.data %>,
+                    backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                    borderColor: 'rgba(0, 123, 255, 1)',
+                    borderWidth: 2,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    <style>
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .stat-card h2 { font-size: 1.1rem; margin-bottom: 0.5rem; color: #6c757d; }
+        .stat-card p { font-size: 2.5rem; font-weight: bold; }
+        .chart-container { margin-top: 2rem; }
+    </style>
+</body>
+</html>

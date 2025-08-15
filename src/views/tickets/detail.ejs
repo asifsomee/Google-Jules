@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket #<%= ticket.id %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+        <div class="ticket-header">
+            <h1><%= ticket.title %></h1>
+            <span class="status-badge status-<%= ticket.status %>"><%= ticket.status %></span>
+        </div>
+        <p class="ticket-meta">Ticket #<%= ticket.id %> | Created on <%= new Date(ticket.created_at).toLocaleString() %></p>
+
+        <div class="ticket-description">
+            <p><%- ticket.description.replace(/\\n/g, '<br>') %></p>
+        </div>
+
+        <hr style="margin: 2rem 0;">
+
+        <div class="comments-section">
+            <h2>Comments</h2>
+            <% if (comments.length > 0) { %>
+                <% comments.forEach(comment => { %>
+                    <div class="comment">
+                        <p class="comment-meta"><strong><%= comment.author_name %></strong> on <%= new Date(comment.created_at).toLocaleString() %></p>
+                        <p><%- comment.body.replace(/\\n/g, '<br>') %></p>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>No comments yet.</p>
+            <% } %>
+        </div>
+
+        <hr style="margin: 2rem 0;">
+
+        <div class="add-comment">
+            <h3>Add a Comment</h3>
+            <form action="/tickets/<%= ticket.id %>/comments" method="POST">
+                <div>
+                    <textarea name="body" rows="5" required placeholder="Type your comment here..."></textarea>
+                </div>
+                <button type="submit">Submit Comment</button>
+            </form>
+        </div>
+    </main>
+</body>
+<style>
+    .ticket-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .ticket-meta { color: #6c757d; font-size: 0.9rem; }
+    .ticket-description { margin-top: 1.5rem; background-color: #f8f9fa; padding: 1rem; border-radius: 6px; }
+    .status-badge { padding: 5px 12px; border-radius: 15px; color: white; font-size: 0.9rem; text-transform: capitalize; }
+    .status-open { background-color: #28a745; }
+    .status-in_progress { background-color: #007bff; }
+    .status-resolved { background-color: #6c757d; }
+    .status-closed { background-color: #343a40; }
+    .comments-section .comment { margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+    .comment-meta { font-size: 0.9rem; color: #6c757d; margin-bottom: 0.5rem; }
+</style>
+</html>

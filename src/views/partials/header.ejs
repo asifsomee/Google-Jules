@@ -1,0 +1,49 @@
+<header>
+    <nav>
+        <a href="/" class="logo">IT-Ticketing</a>
+        <ul>
+            <% if (user) { %>
+                <!-- Links for logged-in users -->
+                <li><a href="/tickets/new">New Ticket</a></li>
+                <li><a href="/tickets">My Tickets</a></li>
+
+                <% if (user.role === 'admin') { %>
+                    <!-- Admin-only links -->
+                    <li><a href="/admin/dashboard">Admin Dashboard</a></li>
+                <% } %>
+
+                <li><span>Welcome, <%= user.username %></span></li>
+                <li><a href="/auth/logout">Logout</a></li>
+            <% } else { %>
+                <!-- Links for guests -->
+                <li><a href="/auth/login">Login</a></li>
+                <li><a href="/auth/register">Register</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+<style>
+    /* Basic styling for the nav bar */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #333;
+        padding: 0 2rem;
+    }
+    nav a, nav span {
+        color: white;
+        text-decoration: none;
+        padding: 1rem;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+    nav .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+</style>

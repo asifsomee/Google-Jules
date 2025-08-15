@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+        <h1>Settings</h1>
+
+        <% if (locals.success) { %>
+            <p class="success">Settings updated successfully!</p>
+        <% } %>
+
+        <form action="/admin/settings" method="POST">
+            <h2>Microsoft Teams Integration</h2>
+            <div class="form-group">
+                <label for="teams_webhook_url">Incoming Webhook URL</label>
+                <input type="text" id="teams_webhook_url" name="teams_webhook_url" value="<%= settings.teams_webhook_url || '' %>">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="teams_notifications_enabled" <%= settings.teams_notifications_enabled === 'true' ? 'checked' : '' %>>
+                    Enable Teams Notifications
+                </label>
+            </div>
+
+            <hr>
+
+            <button type="submit">Save Settings</button>
+        </form>
+    </main>
+    <style>
+        .form-group { margin-bottom: 1.5rem; }
+        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; }
+        .success { color: #155724; background-color: #d4edda; border-color: #c3e6cb; padding: .75rem 1.25rem; margin-bottom: 1rem; border: 1px solid transparent; border-radius: .25rem; }
+        hr { margin: 2rem 0; }
+    </style>
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    # The command will default to "npm start" from the Dockerfile,
+    # or we can override for development.
+    command: npm run dev
